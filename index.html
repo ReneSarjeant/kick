@@ -233,6 +233,55 @@
       grid-column:1 / -1;
     }
 
+    .live-stage{
+      margin:0 0 26px;
+      background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      overflow:hidden;
+    }
+
+    .live-stage-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:16px 18px;
+      flex-wrap:wrap;
+    }
+
+    .live-stage-head h3{
+      margin:0 0 4px;
+      color:var(--kick);
+      font-size:1.05rem;
+    }
+
+    .live-sub{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .live-open{
+      padding:10px 14px;
+      flex-shrink:0;
+    }
+
+    .live-frame{
+      position:relative;
+      width:100%;
+      aspect-ratio:16 / 9;
+      background:#000 url('https://files.kick.com/images/channel/208855/offline_banner/conversion/f2c43142-9072-48eb-8d3d-5701e8c50732-fullsize.webp') center/cover no-repeat;
+    }
+
+    .live-frame iframe{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      border:0;
+      z-index:1;
+    }
+
     footer{
       margin:34px 0 12px;
       color:var(--muted);
@@ -279,6 +328,10 @@
         width:100%;
         justify-content:center;
       }
+
+      .live-open{
+        width:auto;
+      }
     }
 
     @media (prefers-reduced-motion: reduce){
@@ -306,20 +359,18 @@
     </header>
 
     <section class="hero">
-  <div>
-    <h2>Live Chat Commands</h2>
-
-    <p>
-      Commands for the ReneSarjeant community. Use these during streams for support resources,
-      channel links, shoutouts, fun chat tools, coffee, causes, and quick stream info.
-    </p>
-
-    <div class="meta">
-      <div>💬 Built for Kick chat</div>
-      <div>🎮 Horror, Capcom, DBD & variety</div>
-      <div>🎯 Veterans, mental health, and real community</div>
-    </div>
-  </div>
+      <div>
+        <h2>Live Chat Commands</h2>
+        <p>
+          Commands for the ReneSarjeant community. Use these during streams for support resources,
+          channel links, shoutouts, fun chat tools, coffee, causes, and quick stream info.
+        </p>
+        <div class="meta">
+          <div>💬 Built for Kick chat</div>
+          <div>🎮 Horror, DBD & variety</div>
+          <div>🎯 Veterans, mental health, and real community</div>
+        </div>
+      </div>
 
       <div class="card">
         <div style="font-size:14px;color:var(--muted);margin-bottom:8px">Quick Picks</div>
@@ -332,21 +383,41 @@
       </div>
     </section>
 
+    <section class="live-stage" aria-label="Live on Kick">
+      <div class="live-stage-head">
+        <div>
+          <h3>Live on Kick</h3>
+          <div class="live-sub">Channel screen — live when the stream is up</div>
+        </div>
+        <a class="btn primary live-open" href="https://kick.com/renesarjeant" target="_blank" rel="noopener">Open channel</a>
+      </div>
+      <div class="live-frame">
+        <iframe
+          src="https://player.kick.com/renesarjeant?autoplay=true&muted=true"
+          title="ReneSarjeant live on Kick"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"
+        ></iframe>
+      </div>
+    </section>
+
     <section class="grid" aria-label="Commands">
-<div class="tile">
-  <h3>Community</h3>
-  <div class="command-list">
-    <div class="command"><code>!first</code><span>Let everyone know you are first!</span></div>
-    <div class="command"><code>!hug</code><span>Give a virtual hug to someone in chat.</span></div>
-    <div class="command"><code>!about</code><span>Learn about ReneSarjeant and the channel.</span></div>
-    <div class="command"><code>!tip / !tips</code><span>Support the stream through Ko-fi.</span></div>
-    <div class="command"><code>!mission</code><span>Gaming, veterans, mental health, and real community.</span></div>
-    <div class="command"><code>!veteran</code><span>22-year Army veteran background and channel purpose.</span></div>
-    <div class="command"><code>!discord</code><span>Join the community server.</span></div>
-    <div class="command"><code>!socials</code><span>Find ReneSarjeant across platforms.</span></div>
-    <div class="command"><code>!here / !lurk / !chill</code><span>Let chat know you are hanging out.</span></div>
-  </div>
-</div>
+      <div class="tile">
+        <h3>Community</h3>
+        <div class="command-list">
+          <div class="command"><code>!first</code><span>Let everyone know you are first!</span></div>
+          <div class="command"><code>!hug</code><span>Give a virtual hug to someone in chat.</span></div>
+          <div class="command"><code>!about</code><span>Learn about ReneSarjeant and the channel.</span></div>
+          <div class="command"><code>!tip / !tips</code><span>Support the stream through Ko-fi.</span></div>
+          <div class="command"><code>!mission</code><span>Gaming, veterans, mental health, and real community.</span></div>
+          <div class="command"><code>!veteran</code><span>22-year Army veteran background and channel purpose.</span></div>
+          <div class="command"><code>!discord</code><span>Join the community server.</span></div>
+          <div class="command"><code>!socials</code><span>Find ReneSarjeant across platforms.</span></div>
+          <div class="command"><code>!here / !lurk / !chill</code><span>Let chat know you are hanging out.</span></div>
+        </div>
+      </div>
+
       <div class="tile">
         <h3>Support & Causes</h3>
         <div class="command-list">
@@ -380,7 +451,6 @@
           <div class="command"><code>!hug @target</code><span>Send somebody some community love.</span></div>
           <div class="command"><code>!joke</code><span>Drop a joke into chat.</span></div>
           <div class="command"><code>!love @target</code><span>How much do you love.</span></div>
-          <div class="command"><code>@MissXss</code><span>Chat with our AI Bot.</span></div>
           <div class="command"><code>!coffee / !rez</code><span>Coffee time. Fuel the mission.</span></div>
           <div class="command"><code>!rogue / !energy</code><span>Rogue Energy command.</span></div>
         </div>
@@ -426,7 +496,7 @@
 
     <footer>
       <div>&copy; ReneSarjeant • Built for the community</div>
-      <div>Last updated: May 2026</div>
+      <div>Last updated: September 2026</div>
     </footer>
   </div>
 
